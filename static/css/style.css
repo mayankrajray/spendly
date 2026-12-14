@@ -478,6 +478,43 @@ a { color: inherit; text-decoration: none; }
 .auth-switch a:hover { text-decoration: underline; }
 
 /* ------------------------------------------------------------------ */
+/* Legal pages (terms, privacy)                                        */
+/* ------------------------------------------------------------------ */
+
+.legal { padding: 4rem 2rem 5rem; }
+
+/* Narrow measure keeps long-form legal text readable. */
+.legal-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--ink-soft);
+    line-height: 1.75;
+}
+
+.legal-updated {
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    margin-bottom: 2rem;
+}
+
+.legal-inner h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin: 2.5rem 0 0.75rem;
+}
+
+.legal-inner p { margin-bottom: 1rem; }
+
+.legal-inner ul {
+    margin: 0 0 1rem 1.25rem;
+    list-style: disc;
+}
+
+.legal-inner li { margin-bottom: 0.4rem; }
+
+/* ------------------------------------------------------------------ */
 /* Footer                                                              */
 /* ------------------------------------------------------------------ */
 
