@@ -24,7 +24,7 @@
         </p>
         <div class="lh-actions">
             <a href="{{ url_for('register') }}" class="lh-btn">Create free account</a>
-            <a href="#" class="lh-btn">See how it works</a>
+            <button type="button" class="lh-btn" data-open-video>See how it works</button>
         </div>
     </div>
 
@@ -98,4 +98,24 @@
     </div>
 </section>
 
+{# "See how it works" video. The iframe is given its src only while the
+   modal is open (see landing.js), so nothing loads from YouTube until the
+   user asks for it, and closing the modal always stops playback. #}
+<dialog class="lh-modal" id="video-modal"
+        data-video-src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE?autoplay=1&rel=0"
+        aria-label="How Spendly works">
+    <div class="lh-modal-content">
+        <button type="button" class="lh-modal-close" data-close-video aria-label="Close video">&times;</button>
+        <div class="lh-modal-video">
+            <iframe title="How Spendly works"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</dialog>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/landing.js') }}"></script>
 {% endblock %}

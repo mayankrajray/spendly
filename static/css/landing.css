@@ -89,6 +89,68 @@
 
 .lh-btn:hover { background: var(--accent); }
 
+/* "See how it works" is a <button>; strip native button styling so it
+   matches the link next to it. */
+button.lh-btn {
+    border: none;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}
+
+/* Video modal ------------------------------------------------------- */
+
+.lh-modal {
+    /* No padding: the content fills the box, so any click that targets the
+       <dialog> itself is on the backdrop (relied on by landing.js). */
+    padding: 0;
+    border: none;
+    background: transparent;
+    width: min(960px, 92vw);
+    max-width: none;
+    margin: auto;
+    overflow: visible;
+}
+
+.lh-modal::backdrop {
+    background: rgba(15, 15, 15, 0.72);
+}
+
+.lh-modal-content { position: relative; }
+
+.lh-modal-video {
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.lh-modal-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.lh-modal-close {
+    position: absolute;
+    top: -3rem;
+    right: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 50%;
+    background: var(--paper-card);
+    color: var(--ink);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lh-modal-close:hover { background: var(--paper-warm); }
+
 /* Dashboard window -------------------------------------------------- */
 
 .lh-window {
