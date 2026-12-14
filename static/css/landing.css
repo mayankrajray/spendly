@@ -1,0 +1,208 @@
+/* ------------------------------------------------------------------ */
+/* Landing page hero                                                   */
+/* Loaded only by landing.html. Class names are prefixed "lh-" so they */
+/* never collide with the older .hero rules in style.css.              */
+/* ------------------------------------------------------------------ */
+
+.landing-hero {
+    --lh-green: #4a9a74;
+    --lh-green-soft: #e9f5ee;
+    --lh-green-border: #bfe0cd;
+    --lh-green-ink: #2f6f50;
+
+    /* White, so the off-white dashboard window stands out against it. */
+    background: var(--paper-card);
+    padding: 4rem 2rem 5rem;
+}
+
+.landing-hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Badge ------------------------------------------------------------- */
+
+.lh-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--lh-green-soft);
+    border: 1px solid var(--lh-green-border);
+    color: var(--lh-green-ink);
+    font-size: 1.15rem;
+    font-weight: 500;
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    margin-bottom: 2.25rem;
+}
+
+.lh-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lh-green);
+}
+
+/* Headline ---------------------------------------------------------- */
+
+.lh-title {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: clamp(2.75rem, 6.5vw, 4.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+}
+
+.lh-title-accent { color: var(--lh-green); }
+
+.lh-subtitle {
+    font-size: 1.35rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 570px;
+    margin: 0 auto 2.75rem;
+}
+
+/* Buttons ----------------------------------------------------------- */
+
+.lh-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 4.5rem;
+}
+
+.lh-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper-card);
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 1rem 2.6rem;
+    border-radius: 12px;
+    transition: background 0.2s;
+}
+
+.lh-btn:hover { background: var(--accent); }
+
+/* Dashboard window -------------------------------------------------- */
+
+.lh-window {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem 1.75rem 1.75rem;
+}
+
+.lh-window-dots {
+    display: flex;
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
+}
+
+.lh-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.lh-dot-red    { background: #e8938c; }
+.lh-dot-yellow { background: #f2c66d; }
+.lh-dot-green  { background: #a9dcc5; }
+
+/* Stat cards -------------------------------------------------------- */
+
+.lh-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+    margin-bottom: 1.1rem;
+}
+
+.lh-stat,
+.lh-bars {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.lh-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.4rem 1.6rem;
+    text-align: left;
+}
+
+.lh-stat-label {
+    font-size: 1.05rem;
+    color: var(--ink-faint);
+}
+
+.lh-stat-value {
+    font-size: 1.95rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.lh-stat-note {
+    font-size: 1.05rem;
+    color: var(--ink-faint);
+}
+
+.lh-note-up   { color: #d1473d; }
+.lh-note-good { color: var(--lh-green); }
+
+/* Category bars ----------------------------------------------------- */
+
+.lh-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.4rem 1.6rem;
+}
+
+.lh-bar-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.lh-bar-label {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.lh-bar-track {
+    height: 12px;
+    background: #efede8;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.lh-bar {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.lh-bar-food   { background: #e5a240; }
+.lh-bar-travel { background: #4a86d8; }
+.lh-bar-bills  { background: #7f72d4; }
+
+/* Responsive -------------------------------------------------------- */
+
+@media (max-width: 700px) {
+    .landing-hero { padding: 3rem 1rem 3.5rem; }
+    .lh-subtitle { font-size: 1.1rem; }
+    .lh-btn { width: 100%; text-align: center; }
+    .lh-stats { grid-template-columns: 1fr; }
+}
