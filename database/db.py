@@ -111,3 +111,16 @@ def create_user(name, email, password):
         return cursor.lastrowid
     finally:
         conn.close()
+
+
+def get_user_by_email(email):
+    conn = get_db()
+    try:
+        # Only fetches the row; verifying the password is the caller's job, so
+        # this helper stays reusable for anything that needs a user by email.
+        return conn.execute(
+            "SELECT id, name, email, password_hash FROM users WHERE email = ?",
+            (email,),
+        ).fetchone()
+    finally:
+        conn.close()
