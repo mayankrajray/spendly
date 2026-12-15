@@ -1,19 +1,14 @@
 import os
 import sqlite3
-from datetime import datetime
-
 from flask import Flask, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
-from database.db import (
-    create_user,
-    get_db,
-    get_expense_summary,
-    get_recent_expenses,
-    get_user_by_email,
+from database.db import create_user, get_user_by_email, init_db, seed_db
+from database.queries import (
+    get_category_breakdown,
+    get_recent_transactions,
+    get_summary_stats,
     get_user_by_id,
-    init_db,
-    seed_db,
 )
 
 app = Flask(__name__)
@@ -158,16 +153,12 @@ def profile():
         session.clear()
         return redirect(url_for("login"))
 
-    member_since = datetime.strptime(
-        user["created_at"], "%Y-%m-%d %H:%M:%S"
-    ).strftime("%B %Y")
-
     return render_template(
         "profile.html",
         user=user,
-        member_since=member_since,
-        summary=get_expense_summary(user_id),
-        expenses=get_recent_expenses(user_id),
+        summary=get_summary_stats(user_id),
+        transactions=get_recent_transactions(user_id),
+        categories=get_category_breakdown(user_id),
     )
 
 

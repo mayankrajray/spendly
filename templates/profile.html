@@ -15,7 +15,7 @@
             <div>
                 <h1 class="profile-name">{{ user.name }}</h1>
                 <p class="profile-email">{{ user.email }}</p>
-                <p class="profile-since">Member since {{ member_since }}</p>
+                <p class="profile-since">Member since {{ user.member_since }}</p>
             </div>
         </div>
         <a href="{{ url_for('add_expense') }}" class="btn-primary">Add expense</a>
@@ -24,22 +24,22 @@
     <div class="profile-stats">
         <div class="profile-card profile-stat">
             <p class="profile-stat-label">Total spent</p>
-            <p class="profile-stat-value">{{ summary.total|inr }}</p>
+            <p class="profile-stat-value">{{ summary.total_spent|inr }}</p>
         </div>
         <div class="profile-card profile-stat">
             <p class="profile-stat-label">Expenses</p>
-            <p class="profile-stat-value">{{ summary.count }}</p>
+            <p class="profile-stat-value">{{ summary.transaction_count }}</p>
         </div>
         <div class="profile-card profile-stat">
             <p class="profile-stat-label">Top category</p>
-            <p class="profile-stat-value">{{ summary.top_category or "—" }}</p>
+            <p class="profile-stat-value">{{ summary.top_category }}</p>
         </div>
     </div>
 
     <div class="profile-card profile-recent">
         <h2 class="profile-section-title">Recent expenses</h2>
 
-        {% if expenses %}
+        {% if transactions %}
         <div class="profile-table-wrap">
             <table class="profile-table">
                 <thead>
@@ -51,7 +51,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for expense in expenses %}
+                    {% for expense in transactions %}
                     <tr>
                         <td>{{ expense.date }}</td>
                         <td><span class="profile-pill">{{ expense.category }}</span></td>
@@ -74,6 +74,30 @@
             <p class="profile-empty-body">Once you log a few, your latest spending will show up here.</p>
             <a href="{{ url_for('add_expense') }}" class="profile-empty-link">Add your first expense</a>
         </div>
+        {% endif %}
+    </div>
+
+    <div class="profile-card profile-categories">
+        <h2 class="profile-section-title">Spending by category</h2>
+
+        {% if categories %}
+        <ul class="profile-category-list">
+            {% for c in categories %}
+            <li class="profile-category">
+                <div class="profile-category-row">
+                    <span class="profile-category-name">{{ c.name }}</span>
+                    <span class="profile-category-figures">
+                        <span class="profile-category-amount">{{ c.amount|inr }}</span>
+                        <span class="profile-category-pct">{{ c.pct }}%</span>
+                    </span>
+                </div>
+                <progress class="profile-category-bar" value="{{ c.pct }}" max="100"
+                          aria-label="{{ c.name }}: {{ c.pct }}% of spending">{{ c.pct }}%</progress>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="profile-category-empty">No spending to break down yet.</p>
         {% endif %}
     </div>
 
