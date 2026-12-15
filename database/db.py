@@ -96,3 +96,18 @@ def seed_db():
         conn.commit()
     finally:
         conn.close()
+
+
+def create_user(name, email, password):
+    conn = get_db()
+    try:
+        # A duplicate email raises sqlite3.IntegrityError from the UNIQUE
+        # constraint; we let it propagate so the caller decides how to report it.
+        cursor = conn.execute(
+            "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+            (name, email, generate_password_hash(password)),
+        )
+        conn.commit()
+        return cursor.lastrowid
+    finally:
+        conn.close()
