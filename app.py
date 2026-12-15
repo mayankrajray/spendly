@@ -1,6 +1,14 @@
 from flask import Flask, render_template
 
+from database.db import get_db, init_db, seed_db
+
 app = Flask(__name__)
+
+# Create the schema and demo data before the first request; both calls are
+# idempotent, so restarts (and the debug reloader's double import) are safe.
+with app.app_context():
+    init_db()
+    seed_db()
 
 
 # ------------------------------------------------------------------ #
