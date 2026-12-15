@@ -124,3 +124,56 @@ def get_user_by_email(email):
         ).fetchone()
     finally:
         conn.close()
+
+
+def get_user_by_id(user_id):
+    conn = get_db()
+    try:
+        # Deliberately omits password_hash: this feeds page rendering, and the
+        # hash should never be within reach of a template.
+        return conn.execute(
+            "SELECT id, name, email, created_at FROM users WHERE id = ?",
+            (user_id,),
+        ).fetchone()
+    finally:
+        conn.close()
+
+
+def get_expense_summary(user_id):
+    conn = get_db()
+    try:
+        # COALESCE so a user with no expenses gets 0 rather than None, and the
+        # template never has to special-case the total.
+        totals = conn.execute(
+            "SELECT COALESCE(SUM(amount), 0) AS total, COUNT(*) AS count "
+            "FROM expenses WHERE user_id = ?",
+            (user_id,),
+        ).fetchone()
+        # The category tie-break keeps the answer stable when two categories
+        # have the same total, instead of depending on SQLite's row order.
+        top = conn.execute(
+            "SELECT category FROM expenses WHERE user_id = ? "
+            "GROUP BY category ORDER BY SUM(amount) DESC, category ASC LIMIT 1",
+            (user_id,),
+        ).fetchone()
+        return {
+            "total": totals["total"],
+            "count": totals["count"],
+            "top_category": top["category"] if top else None,
+        }
+    finally:
+        conn.close()
+
+
+def get_recent_expenses(user_id, limit=5):
+    conn = get_db()
+    try:
+        # Several expenses can share a date; id breaks the tie so the most
+        # recently entered one comes first.
+        return conn.execute(
+            "SELECT id, amount, category, date, description FROM expenses "
+            "WHERE user_id = ? ORDER BY date DESC, id DESC LIMIT ?",
+            (user_id, limit),
+        ).fetchall()
+    finally:
+        conn.close()

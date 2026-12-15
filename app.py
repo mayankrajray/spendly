@@ -1,10 +1,20 @@
 import os
 import sqlite3
+from datetime import datetime
 
 from flask import Flask, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
-from database.db import create_user, get_db, get_user_by_email, init_db, seed_db
+from database.db import (
+    create_user,
+    get_db,
+    get_expense_summary,
+    get_recent_expenses,
+    get_user_by_email,
+    get_user_by_id,
+    init_db,
+    seed_db,
+)
 
 app = Flask(__name__)
 
@@ -20,12 +30,21 @@ with app.app_context():
     seed_db()
 
 
+@app.template_filter("inr")
+def format_inr(value):
+    # One place for money formatting, so every page shows rupees the same way.
+    return f"₹{value:,.2f}"
+
+
 # ------------------------------------------------------------------ #
 # Routes                                                              #
 # ------------------------------------------------------------------ #
 
 @app.route("/")
 def landing():
+    # The marketing page is for visitors; a signed-in user's home is their profile.
+    if session.get("user_id"):
+        return redirect(url_for("profile"))
     return render_template("landing.html")
 
 
@@ -43,6 +62,10 @@ def _validate_registration(name, email, password):
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
+    # Already signed in, so there's no account to create; send them home instead.
+    if session.get("user_id"):
+        return redirect(url_for("profile"))
+
     if request.method == "GET":
         return render_template("register.html")
 
@@ -70,6 +93,11 @@ def register():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    # A stale session for a deleted user is safe here: /profile clears it and
+    # sends them back to /login, which then shows the form, so there's no loop.
+    if session.get("user_id"):
+        return redirect(url_for("profile"))
+
     if request.method == "GET":
         return render_template("login.html")
 
@@ -119,7 +147,28 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    return "Profile page — coming in Step 4"
+    user_id = session.get("user_id")
+    if user_id is None:
+        return redirect(url_for("login"))
+
+    # The session can outlive the account (e.g. the row was deleted), so a
+    # missing user is treated as signed out rather than allowed to 500.
+    user = get_user_by_id(user_id)
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    member_since = datetime.strptime(
+        user["created_at"], "%Y-%m-%d %H:%M:%S"
+    ).strftime("%B %Y")
+
+    return render_template(
+        "profile.html",
+        user=user,
+        member_since=member_since,
+        summary=get_expense_summary(user_id),
+        expenses=get_recent_expenses(user_id),
+    )
 
 
 @app.route("/expenses/add")
